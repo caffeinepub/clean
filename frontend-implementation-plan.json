@@ -1,0 +1,162 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Clean. – Skincare Product Website Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply clean, minimalist visual theme with consistent branding across all pages",
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette with off-white/neutral backgrounds and a muted accent color",
+        "Typography uses at most two complementary typefaces applied consistently across all pages",
+        "The 'Clean.' brand name is visible in the navigation header on every page",
+        "Layouts use generous whitespace and avoid visual clutter"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for the minimalist color palette (off-white, warm neutrals, sage green or warm sand accent), typography system (serif/sans-serif pairing), and spacing scale to ensure generous whitespace throughout the application"
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors matching the minimalist palette, configure font families for the serif-sans pairing, and add spacing utilities to support generous whitespace layouts"
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component that wraps all pages with a consistent navigation header displaying the 'Clean.' brand name and navigation links (Home, Products, Cart with item count badge), using the defined minimalist styling"
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create Home page with hero section, brand description, and featured products preview",
+      "acceptanceCriteria": [
+        "Home page renders a hero section with brand name, tagline, and a CTA button",
+        "CTA button navigates to the Products page",
+        "A brand description section is present below the hero",
+        "Featured product cards are displayed and each links to the Products page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create Home page component featuring: a full-width hero section with 'Clean.' brand name, tagline, CTA button linking to '/products', and the generated hero background image (frontend/public/assets/generated/hero-bg.dim_1920x1080.png); a brand description section explaining the skincare philosophy; and a featured products preview grid showing 3-4 products fetched from backend with cards linking to '/products'"
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create reusable ProductCard component displaying product image, name, category, and formatted price with clean, minimalist styling and optional 'Add to Cart' button prop"
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create Products page with product grid, category filters, and add-to-cart functionality",
+      "acceptanceCriteria": [
+        "Products page fetches and displays all products from the backend in a grid layout",
+        "Each card shows image, name, category, and formatted price",
+        "Clicking 'Add to Cart' adds the product to client-side cart state",
+        "Category filter buttons allow filtering the product grid by category",
+        "Grid is responsive across mobile, tablet, and desktop breakpoints"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Products.tsx",
+          "operation": "create",
+          "description": "Create Products page that fetches all products using backend.getAllProducts(), displays them in a responsive grid using ProductCard components with 'Add to Cart' buttons, implements category filter buttons (Cleanser, Moisturizer, Serum, Toner, Eye Cream, Mask), and integrates with cart context to add items. Reference generated product images: frontend/public/assets/generated/product-cleanser.dim_600x600.png, frontend/public/assets/generated/product-moisturizer.dim_600x600.png, frontend/public/assets/generated/product-serum.dim_600x600.png, frontend/public/assets/generated/product-toner.dim_600x600.png, frontend/public/assets/generated/product-eyecream.dim_600x600.png, frontend/public/assets/generated/product-mask.dim_600x600.png"
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement client-side cart with add, remove, update quantity, and subtotal computation",
+      "acceptanceCriteria": [
+        "Cart state is accessible globally across all pages",
+        "Items can be added, removed, and have their quantity updated",
+        "Subtotal is recomputed reactively when the cart changes",
+        "The navigation header shows a cart icon with the current item count"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/CartContext.tsx",
+          "operation": "create",
+          "description": "Create CartContext with React Context API providing: cart state (array of items with product, quantity), addToCart, removeFromCart, updateQuantity, clearCart, and getSubtotal functions. Ensure subtotal computation uses price in USD cents from backend"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the application with CartProvider to make cart state accessible globally across all pages and components"
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Update Layout component to display cart icon in navigation header with item count badge using cart context"
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create Cart page with item list, quantity controls, and checkout navigation",
+      "acceptanceCriteria": [
+        "Cart page renders all items with name, unit price, quantity stepper, and line total",
+        "Changing quantity updates the line total and subtotal reactively",
+        "Removing an item removes it from the cart",
+        "Order subtotal is displayed correctly",
+        "'Proceed to Checkout' button navigates to the Checkout page",
+        "Empty cart state is shown with a link to the Products page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Cart.tsx",
+          "operation": "create",
+          "description": "Create Cart page that displays all cart items from CartContext with product name, unit price (formatted from cents), quantity stepper controls (increment/decrement/remove), line totals, and order subtotal. Include 'Proceed to Checkout' button linking to '/checkout' and empty cart state with link to '/products'"
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create Checkout page with shipping/payment form, order summary, and order submission",
+      "acceptanceCriteria": [
+        "Checkout page renders a form with all required shipping and payment fields",
+        "Form validates that required fields are not empty before submission",
+        "An order summary shows the cart items and computed total",
+        "On valid submission, the order is persisted to the backend",
+        "A success confirmation screen is shown with a generated order ID",
+        "Cart is cleared after a successful order submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "create",
+          "description": "Create Checkout page with form collecting full name, email, shipping address (street, city, postal code, country), and payment fields (card number, expiry, CVV - UI only). Display order summary sidebar showing cart items and total from CartContext. On valid submission, call backend.placeOrder with customer details and cart items, show success confirmation with returned order ID, and clear cart using CartContext"
+        },
+        {
+          "path": "frontend/src/pages/OrderSuccess.tsx",
+          "operation": "create",
+          "description": "Create OrderSuccess component to display order confirmation message with order ID, thank you message, and link back to Products page"
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Set up client-side routing with Home, Products, Cart, and Checkout routes",
+      "acceptanceCriteria": [
+        "Navigating to '/' renders the Home page",
+        "Navigating to '/products' renders the Products page",
+        "Navigating to '/cart' renders the Cart page",
+        "Navigating to '/checkout' renders the Checkout page",
+        "Navigation header links are present and functional on all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Configure React Router with routes: '/' (Home), '/products' (Products), '/cart' (Cart), '/checkout' (Checkout), and '/order-success' (OrderSuccess). Wrap all routes with Layout component to ensure consistent navigation header with Home, Products, and Cart links on all pages"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "kind": "build_request",
+  "title": "Clean. – Skincare Product Website",
+  "projectName": "Clean.",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Apply a clean, minimalist visual theme throughout the entire site: soft off-white and warm neutral background colors, a single elegant serif or refined sans-serif typeface for headings paired with a clean sans-serif for body text, generous whitespace, subtle dividers, and muted accent tones (e.g., sage green or warm sand). The brand name 'Clean.' must appear in the header/nav on every page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "clean and minimalish with interactable UI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette with off-white/neutral backgrounds and a muted accent color",
+        "Typography uses at most two complementary typefaces applied consistently across all pages",
+        "The 'Clean.' brand name is visible in the navigation header on every page",
+        "Layouts use generous whitespace and avoid visual clutter"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a Home page that includes: a full-width hero section with the brand name 'Clean.', a short brand tagline, and a call-to-action button linking to the Products page; a brand description/about section explaining the skincare philosophy; and a featured products preview section showing 3–4 product cards that link to the full Products page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "home page with description"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page renders a hero section with brand name, tagline, and a CTA button",
+        "CTA button navigates to the Products page",
+        "A brand description section is present below the hero",
+        "Featured product cards are displayed and each links to the Products page"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Define and persist a catalog of at least 6 skincare products in the backend. Each product must have: id, name, description, price (in USD cents), category (e.g., Cleanser, Moisturizer, Serum, Toner), and a placeholder image reference. Expose query methods to list all products and fetch a single product by id.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "product page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores at least 6 skincare products with all required fields",
+        "A query returns the full product list",
+        "A query returns a single product by its id"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a Products page that fetches the product catalog from the backend and displays all products in a responsive grid of product cards. Each card shows the product image, name, category, price, and an 'Add to Cart' button. Clicking 'Add to Cart' adds the item to the cart state. The page must include category filter buttons to filter displayed products by category.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "product page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Products page fetches and displays all products from the backend in a grid layout",
+        "Each card shows image, name, category, and formatted price",
+        "Clicking 'Add to Cart' adds the product to client-side cart state",
+        "Category filter buttons allow filtering the product grid by category",
+        "Grid is responsive across mobile, tablet, and desktop breakpoints"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a client-side cart using React context or React state. The cart must support: adding a product, removing a product, updating item quantity, and computing the subtotal. A persistent cart icon in the navigation header must display the current item count badge.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "cart page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart state is accessible globally across all pages",
+        "Items can be added, removed, and have their quantity updated",
+        "Subtotal is recomputed reactively when the cart changes",
+        "The navigation header shows a cart icon with the current item count"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a Cart page that lists all items currently in the cart. Each row must show the product name, unit price, a quantity stepper (increment/decrement/remove), and line total. Display the order subtotal at the bottom with a 'Proceed to Checkout' button that navigates to the Checkout page. If the cart is empty, show a friendly empty-state message with a link back to the Products page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "cart page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart page renders all items with name, unit price, quantity stepper, and line total",
+        "Changing quantity updates the line total and subtotal reactively",
+        "Removing an item removes it from the cart",
+        "Order subtotal is displayed correctly",
+        "'Proceed to Checkout' button navigates to the Checkout page",
+        "Empty cart state is shown with a link to the Products page"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create a Checkout page with a form collecting: full name, email address, shipping address (street, city, postal code, country), and a payment section (card number, expiry, CVV — UI only, no real payment processing). Display an order summary sidebar showing cart items and the total. On form submission, store the order in the backend (items, quantities, total amount, customer name and email) and show a success confirmation message with an order ID.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "checkout page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout page renders a form with all required shipping and payment fields",
+        "Form validates that required fields are not empty before submission",
+        "An order summary shows the cart items and computed total",
+        "On valid submission, the order is persisted to the backend",
+        "A success confirmation screen is shown with a generated order ID",
+        "Cart is cleared after a successful order submission"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Set up client-side routing with at minimum four routes: '/' (Home), '/products' (Products), '/cart' (Cart), and '/checkout' (Checkout). The navigation header must include links to Home, Products, and Cart on all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "home page",
+          "product page",
+          "checkout page",
+          "cart page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating to '/' renders the Home page",
+        "Navigating to '/products' renders the Products page",
+        "Navigating to '/cart' renders the Cart page",
+        "Navigating to '/checkout' renders the Checkout page",
+        "Navigation header links are present and functional on all pages"
+      ]
+    }
+  ],
+  "constraints": [
+    "No real payment processing — the payment form is UI-only",
+    "Cart state is client-side only; do not persist cart to the backend",
+    "Do not use blue or purple as primary brand colors"
+  ],
+  "nonGoals": [
+    "User authentication or accounts",
+    "Product reviews or ratings",
+    "Inventory management",
+    "Real payment gateway integration",
+    "Order history for returning users",
+    "Search functionality"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimalist hero background texture — soft creamy linen or marble surface, very light and airy (hero-bg.dim_1920x1080.png)",
+      "Cleanser product flat-lay on white surface with botanical elements (product-cleanser.dim_600x600.png)",
+      "Moisturizer product flat-lay on white surface with botanical elements (product-moisturizer.dim_600x600.png)",
+      "Serum product flat-lay on white surface with botanical elements (product-serum.dim_600x600.png)",
+      "Toner product flat-lay on white surface with botanical elements (product-toner.dim_600x600.png)",
+      "Eye cream product flat-lay on white surface with botanical elements (product-eyecream.dim_600x600.png)",
+      "Face mask product flat-lay on white surface with botanical elements (product-mask.dim_600x600.png)"
+    ],
+    "edits": []
+  }
+}

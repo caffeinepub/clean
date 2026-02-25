@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor defining a skincare e-commerce backend with a hardcoded product catalog, query methods for products, and a `placeOrder` function that calculates totals and stores orders in a map.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features (visual theme, home page, products page, cart) to their source files, component dependencies, test IDs, and confidence levels.",
+  "frontend-file-summaries.txt": "JSON document providing one-sentence descriptions of each frontend source file, serving as a quick reference for the project's frontend structure.",
+  "frontend/index.css": "Tailwind CSS entry file defining OKLCH-based CSS custom properties for the light and dark color themes used across the app.",
+  "frontend/index.html": "Minimal HTML shell with a root div and a module script entry point for the React app, titled 'Clean.'",
+  "frontend/src/App.tsx": "Root React component that sets up TanStack Router with four routes (Home, Products, Cart, Checkout), wraps the app in CartProvider and Layout, and mounts a Sonner toaster.",
+  "frontend/src/components/Layout.tsx": "Persistent site layout component with a sticky header showing the 'Clean.' brand name, navigation links, a cart icon with item-count badge, a responsive mobile menu, and a footer.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card component that maps product categories to local images, displays name, category, formatted price, and an optional Add to Cart button with hover animations.",
+  "frontend/src/contexts/CartContext.tsx": "React Context and provider that manages in-memory cart state, exposing addToCart, removeFromCart, updateQuantity, clearCart, getSubtotal, and getTotalItems helpers.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an ICP backend actor (authenticated or anonymous) using React Query, and invalidates dependent queries whenever the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an InternetIdentityProvider and useInternetIdentity hook for managing Internet Identity authentication state, including login, logout, and persisted identity via AuthClient.",
+  "frontend/src/hooks/useQueries.ts": "Exports React Query hooks for fetching all products, fetching a product by ID, and placing an order via the backend actor.",
+  "frontend/src/index.css": "Global CSS file that imports Google Fonts, sets up Tailwind directives, and defines CSS custom properties for the light and dark theme color system.",
+  "frontend/src/main.tsx": "Application entry point that renders the React app wrapped with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/pages/Cart.tsx": "Cart page component that displays cart items with quantity controls and a subtotal, or an empty-state prompt to shop if the cart is empty.",
+  "frontend/src/pages/Checkout.tsx": "Checkout page with a form for customer details and payment info that submits an order via the placeOrder mutation and shows a confirmation screen on success.",
+  "frontend/src/pages/Home.tsx": "Home page featuring a hero section, brand values strip, about section, and a grid of up to three featured products loaded from the backend.",
+  "frontend/src/pages/Products.tsx": "Displays all products fetched from the backend in a responsive grid with category filter buttons, skeleton loading states, and add-to-cart functionality with toast notifications.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration with dark mode support, custom fonts (Playfair Display, Inter), OKLCH-based design tokens for colors, custom shadows, border radii, and animation keyframes.",
+  "project_state.json": "Tracks the overall project state (version 3) for the 'Clean.' skincare site, including architectural notes, required images, and a list of implemented features across Home, Products, Cart, and Checkout pages."
+}

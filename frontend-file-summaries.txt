@@ -1,0 +1,13 @@
+{
+  "frontend/src/index.css": "Global styles with warm cream/ivory OKLCH color palette, Playfair Display serif + Inter sans-serif font imports, and base typography rules for the Clean. minimalist design system.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with Playfair Display/Inter font families, custom card shadow tokens, and a fade-in animation keyframe.",
+  "frontend/src/contexts/CartContext.tsx": "React Context providing global cart state with addToCart, removeFromCart, updateQuantity, clearCart, getSubtotal, and getTotalItems functions.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all products, fetching a product by ID, and placing an order via the backend actor.",
+  "frontend/src/components/Layout.tsx": "Sticky navigation header with Clean. brand name, nav links, cart icon with item count badge, responsive mobile menu, and a full footer with attribution.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card displaying category image, name, category label, price, and optional Add to Cart button with hover animations.",
+  "frontend/src/pages/Home.tsx": "Home page with full-width hero section, values strip, brand philosophy/about section, featured products grid from backend, and a CTA banner.",
+  "frontend/src/pages/Products.tsx": "Products page fetching all backend products, displaying them in a responsive grid with category filter buttons and toast notifications on add-to-cart.",
+  "frontend/src/pages/Cart.tsx": "Cart page listing all cart items with quantity steppers, remove buttons, line totals, order summary sidebar, and a Proceed to Checkout button; shows empty state when cart is empty.",
+  "frontend/src/pages/Checkout.tsx": "Checkout page with shipping and payment form (UI-only payment), order summary sidebar, form validation, backend order submission via placeOrder mutation, and a success confirmation screen with order ID.",
+  "frontend/src/App.tsx": "Main app component configuring TanStack Router with four routes (Home, Products, Cart, Checkout), CartProvider context, Layout wrapper, and Sonner toaster."
+}

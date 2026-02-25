@@ -1,0 +1,143 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-apply-a-clean-minimalist-visual-theme-throughout-the-entire-site-soft-off-white-and-warm-neutral-background-colors-a-single-elegant-serif-or-refined-sans-serif-typeface-for-headings-paired-with-a-clean-sans-serif-for-body-text-generous-whitespace-subtle-dividers-and-muted-accent-tones-e-g-sage-green-or-warm-sand-the-brand-name-clean-must-appear-in-the-header-nav-on-every-page",
+      "featureTitle": "Apply a clean, minimalist visual theme throughout the entire site: soft off-white and warm neutral background colors, a single elegant serif or refined sans-serif typeface for headings paired with a clean sans-serif for body text, generous whitespace, subtle dividers, and muted accent tones (e.g., sage green or warm sand). The brand name 'Clean.' must appear in the header/nav on every page.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-home-page-that-includes-a-full-width-hero-section-with-the-brand-name-clean-a-short-brand-tagline-and-a-call-to-action-button-linking-to-the-products-page-a-brand-description-about-section-explaining-the-skincare-philosophy-and-a-featured-products-preview-section-showing-3-4-product-cards-that-link-to-the-full-products-page",
+      "featureTitle": "Create a Home page that includes: a full-width hero section with the brand name 'Clean.', a short brand tagline, and a call-to-action button linking to the Products page; a brand description/about section explaining the skincare philosophy; and a featured products preview section showing 3–4 product cards that link to the full Products page.",
+      "files": [
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-products-page-that-fetches-the-product-catalog-from-the-backend-and-displays-all-products-in-a-responsive-grid-of-product-cards-each-card-shows-the-product-image-name-category-price-and-an-add-to-cart-button-clicking-add-to-cart-adds-the-item-to-the-cart-state-the-page-must-include-category-filter-buttons-to-filter-displayed-products-by-category",
+      "featureTitle": "Create a Products page that fetches the product catalog from the backend and displays all products in a responsive grid of product cards. Each card shows the product image, name, category, price, and an 'Add to Cart' button. Clicking 'Add to Cart' adds the item to the cart state. The page must include category filter buttons to filter displayed products by category.",
+      "files": [
+        "frontend/src/pages/Products.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-client-side-cart-using-react-context-or-react-state-the-cart-must-support-adding-a-product-removing-a-product-updating-item-quantity-and-computing-the-subtotal-a-persistent-cart-icon-in-the-navigation-header-must-display-the-current-item-count-badge",
+      "featureTitle": "Implement a client-side cart using React context or React state. The cart must support: adding a product, removing a product, updating item quantity, and computing the subtotal. A persistent cart icon in the navigation header must display the current item count badge.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/contexts/CartContext.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-cart-page-that-lists-all-items-currently-in-the-cart-each-row-must-show-the-product-name-unit-price-a-quantity-stepper-increment-decrement-remove-and-line-total-display-the-order-subtotal-at-the-bottom-with-a-proceed-to-checkout-button-that-navigates-to-the-checkout-page-if-the-cart-is-empty-show-a-friendly-empty-state-message-with-a-link-back-to-the-products-page",
+      "featureTitle": "Create a Cart page that lists all items currently in the cart. Each row must show the product name, unit price, a quantity stepper (increment/decrement/remove), and line total. Display the order subtotal at the bottom with a 'Proceed to Checkout' button that navigates to the Checkout page. If the cart is empty, show a friendly empty-state message with a link back to the Products page.",
+      "files": [
+        "frontend/src/pages/Cart.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-checkout-page-with-a-form-collecting-full-name-email-address-shipping-address-street-city-postal-code-country-and-a-payment-section-card-number-expiry-cvv-ui-only-no-real-payment-processing-display-an-order-summary-sidebar-showing-cart-items-and-the-total-on-form-submission-store-the-order-in-the-backend-items-quantities-total-amount-customer-name-and-email-and-show-a-success-confirmation-message-with-an-order-id",
+      "featureTitle": "Create a Checkout page with a form collecting: full name, email address, shipping address (street, city, postal code, country), and a payment section (card number, expiry, CVV — UI only, no real payment processing). Display an order summary sidebar showing cart items and the total. On form submission, store the order in the backend (items, quantities, total amount, customer name and email) and show a success confirmation message with an order ID.",
+      "files": [
+        "frontend/src/pages/Checkout.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-set-up-client-side-routing-with-at-minimum-four-routes-home-products-products-cart-cart-and-checkout-checkout-the-navigation-header-must-include-links-to-home-products-and-cart-on-all-pages",
+      "featureTitle": "Set up client-side routing with at minimum four routes: '/' (Home), '/products' (Products), '/cart' (Cart), and '/checkout' (Checkout). The navigation header must include links to Home, Products, and Cart on all pages.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
